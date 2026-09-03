@@ -1,0 +1,102 @@
+Association
+Aggregation
+Composition
+Dependency
+Realization (Interface implementation)
+Generalization / Inheritance equivalent
+
+
+- Association (uses/Knows)
+Two objects know about each other, but neither owns the lifecycle of the other.
+
+type Vehicle struct {
+    Number string
+}
+
+type Driver struct {
+    Name string
+    Vehical *Vehicle
+}
+
+The Driver can exist without the Vehicle, and the Vehicle can exist without the Driver
+
+*****************************************************************
+
+- Aggregation (has, but doesn't own)
+The contained object can exist independently of the container.
+
+type Employee struct {
+    ID int
+    Name string
+}
+
+type Department struct {
+    Name string
+    Emplyee []*Employee
+}
+
+If the department is deleted, employees can still exist.
+
+employee := &Employee{
+    ID:   1,
+    Name: "Harshal",
+}
+
+department := &Department{
+    Name:      "Engineering",
+    Employees: []*Employee{employee},
+}
+
+*****************************************************************
+- Composition (owns)
+Composition is a strong has-a relationship.
+
+The parent controls the lifecycle of the child.
+
+type Room struct {
+    Name string
+}
+
+type House struct {
+    Rooms []Room
+}
+
+If the house ceases to exist, its rooms don't have an independent existence in the model.
+
+*****************************************************************
+- Dependency (temporarily uses)
+One class/struct needs another to perform an operation, but doesn't necessarily store it.
+
+type PaymentService struct{}
+
+type OrderService struct{}
+
+func (o *OrderService) Pay(
+    paymentService *PaymentService,
+) {
+    // use paymentService
+}
+
+OrderService depends on PaymentService for the operation.
+
+The dependency is passed into the method rather than permanently stored.
+
+*****************************************************************
+Realization - (Interface)
+PaymentGateway
+<<interface>>
+     △
+     |
+     |
+StripePayment
+
+Generalization / Inheritance equivalent
+
+
+Relationship	Meaning	Go mechanism
+Association	 knows/connected to	Pointer/reference
+Aggregation	 has, weak ownership	Slice/pointer to external objects
+Composition	 owns lifecycle	Struct fields / nested objects
+Dependency	 temporarily uses	Function/method parameter
+Realization	 implements interface	Implicit interface satisfaction
+Generalization	"is-a"	Usually interface + composition/embedding
